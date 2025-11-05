@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Online Consultation Portal</title>
+</head>
+<body>
+  <h2>Book Consultation</h2>
+  <form action="/add" method="POST">
+    Name: <input type="text" name="name" required><br><br>
+    Email: <input type="email" name="email" required><br><br>
+    Problem Description: <input type="text" name="issue" required><br><br>
+    Preferred Date: <input type="date" name="date" required><br><br>
+    <button type="submit">Submit</button>
+  </form>
+
+  <hr>
+  <h2>Consultation Requests</h2>
+  <table border="1" cellpadding="5">
+    <thead><tr><th>Name</th><th>Email</th><th>Issue</th><th>Date</th><th>Action</th></tr></thead>
+    <tbody id="list"></tbody>
+  </table>
+
+  <script>
+    fetch("/data").then(res => res.json()).then(data => {
+      let rows = "";
+      data.forEach(d => {
+        rows += `<tr>
+          <td>${d.name}</td>
+          <td>${d.email}</td>
+          <td>${d.issue}</td>
+          <td>${d.date}</td>
+          <td><a href="/delete/${d._id}">Delete</a></td>
+        </tr>`;
+      });
+      document.getElementById("list").innerHTML = rows;
+    });
+  </script>
+</body>
+</html>
